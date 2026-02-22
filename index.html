@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minor IPO Guide | Finance with Kanika</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --navy: #0F172A;
+            --emerald: #10B981;
+            --emerald-hover: #059669;
+            --emerald-light: #D1FAE5;
+            --gold: #F59E0B;
+            --gold-light: #FEF3C7;
+            --bg-color: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-main: #334155;
+            --text-muted: #64748B;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-container {
+            max-width: 500px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, #1E293B 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-badge {
+            background: var(--emerald-light);
+            color: var(--emerald-hover);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            color: #94A3B8;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 30px;
+        }
+
+        /* Accordion Steps */
+        .step-container {
+            margin-bottom: 16px;
+            border: 2px solid #E2E8F0;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .step-container.active {
+            border-color: var(--emerald);
+            box-shadow: 0 8px 16px var(--emerald-light);
+        }
+
+        .step-header {
+            padding: 20px;
+            background: var(--card-bg);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+            color: var(--navy);
+            transition: background 0.2s;
+        }
+
+        .step-header:hover {
+            background: #F1F5F9;
+        }
+
+        .step-icon {
+            font-size: 24px;
+            background: var(--emerald-light);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-right: 15px;
+        }
+
+        .step-title {
+            flex-grow: 1;
+            font-size: 16px;
+        }
+
+        .toggle-icon {
+            font-size: 20px;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+
+        .active .toggle-icon {
+            transform: rotate(45deg);
+            color: var(--emerald);
+        }
+
+        .step-body {
+            display: none;
+            padding: 0 20px 20px 20px;
+            border-top: 1px solid #E2E8F0;
+            background: #FAFAFA;
+        }
+
+        .active .step-body {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* Interactive Checklist */
+        .checklist {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .checklist input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: var(--emerald);
+        }
+
+        .checklist span {
+            transition: all 0.2s;
+        }
+
+        .checklist input:checked + span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* Buttons */
+        .primary-btn {
+            display: block;
+            background: var(--emerald);
+            color: white;
+            text-align: center;
+            padding: 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            margin-top: 20px;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+            background: var(--emerald-hover);
+        }
+
+        /* Golden Rule Card */
+        .golden-rule {
+            background: var(--gold-light);
+            border-left: 5px solid var(--gold);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .golden-rule h4 {
+            margin: 0 0 8px 0;
+            color: #B45309;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .golden-rule p {
+            margin: 0;
+            font-size: 14px;
+            color: #92400E;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="hero">
+        <div class="hero-badge">Kanika's Wealth Circle</div>
+        <h1>Your Child's First IPO Guide 👶📈</h1>
+        <p>You’re building their legacy today. Follow these 3 simple steps to get started!</p>
+    </div>
+
+    <div class="content">
+        
+        <div class="step-container" onclick="toggleStep(this)">
+            <div class="step-header">
+                <div class="step-icon">🪪</div>
+                <div class="step-title">Step 1: The Minor's PAN</div>
+                <div class="toggle-icon">+</div>
+            </div>
+            <div class="step-body" onclick="event.stopPropagation()">
+                <p style="font-size: 14px; color: var(--text-muted);">Yes, even a newborn needs a PAN! Check off the docs as you gather them:</p>
+                <ul class="checklist">
+                    <li><label><input type="checkbox"> <span>Child's Birth Certificate or Aadhaar</span></label></li>
+                    <li><label><input type="checkbox"> <span>Guardian’s Aadhaar & PAN</span></label></li>
+                    <li><label><input type="checkbox"> <span>Passport-size photo of the child</span></label></li>
+                </ul>
+                <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #E2E8F0; font-size: 13px;">
+                    <strong>Action:</strong> Go to the NSDL website, fill out <strong>Form 49A</strong> as the "Representative Assessee", pay ~₹107, and submit!
+                </div>
+            </div>
+        </div>
+
+        <div class="step-container" onclick="toggleStep(this)">
+            <div class="step-header">
+                <div class="step-icon">🏦</div>
+                <div class="step-title">Step 2: The Demat Vault</div>
+                <div class="toggle-icon">+</div>
+            </div>
+            <div class="step-body" onclick="event.stopPropagation()">
+                <p style="font-size: 14px; color: var(--text-muted);">They can't trade daily, but they can hold IPO shares here. I recommend Zerodha (Zero maintenance fees for minors!).</p>
+                <ul class="checklist">
+                    <li><label><input type="checkbox"> <span>Minor's PAN & Aadhaar</span></label></li>
+                    <li><label><input type="checkbox"> <span>Minor's Bank Details (Joint works)</span></label></li>
+                </ul>
+                <a href="https://zerodha.com/open-account?c=GL0764" target="_blank" class="primary-btn">
+                    Open Account on Zerodha 🚀
+                </a>
+            </div>
+        </div>
+
+        <div class="step-container" onclick="toggleStep(this)">
+            <div class="step-header">
+                <div class="step-icon">🎯</div>
+                <div class="step-title">Step 3: Apply for the IPO</div>
+                <div class="toggle-icon">+</div>
+            </div>
+            <div class="step-body" onclick="event.stopPropagation()">
+                <p style="font-size: 14px; color: var(--text-muted);">Since minors don't use UPI, we apply through Net Banking via ASBA.</p>
+                <ul class="checklist" style="pointer-events: none;">
+                    <li><input type="checkbox" disabled> <span>Log into <strong>your</strong> Net Banking.</span></li>
+                    <li><input type="checkbox" disabled> <span>Go to the "ASBA / IPO" section.</span></li>
+                    <li><input type="checkbox" disabled> <span>Add Applicant: Enter child's 16-digit Demat ID & PAN.</span></li>
+                    <li><input type="checkbox" disabled> <span>Submit the bid amount!</span></li>
+                </ul>
+                <p style="font-size: 12px; color: var(--text-muted);">*Money is safely blocked in your account until allotment.</p>
+            </div>
+        </div>
+
+        <div class="golden-rule">
+            <h4>✨ Kanika’s Golden Rule</h4>
+            <p>Don't sell these shares right away for quick listing gains. Let them sit, compound, and show your child the power of long-term holding when they are old enough to understand.</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Simple script to handle the accordion toggle with a smooth UI feel
+    function toggleStep(element) {
+        // Optional: Close other open steps if you only want one open at a time
+        // document.querySelectorAll('.step-container').forEach(step => {
+        //     if(step !== element) step.classList.remove('active');
+        // });
+        
+        element.classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>
